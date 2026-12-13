@@ -23,7 +23,7 @@ so the bot does not chase the first vertical move. A core entry needs all of:
 
 - real SOL reserves between 21 and 70 (the mint already attracted real money,
   and the 100bps order cap still allows a meaningful position),
-- a 12–42% pullback from the mint's peak price (a dip, not a collapse),
+- an 11–42% pullback from the mint's peak price (a dip, not a collapse),
 - renewed buy flow in the last 50 slots: at least 1.2 SOL of buys, buys at
   least 1.4x sells, from at least 8 distinct buyers,
 - age under 2000 slots and price under 7x the launch price.
@@ -31,8 +31,8 @@ so the bot does not chase the first vertical move. A core entry needs all of:
 Candidates are ranked by dip depth, flow strength, buyer count and reserves,
 and at most 5 positions are open at once. Position size targets 0.22 SOL but
 is always kept under 0.9% of real reserves (the harness cap is 1%). Winners
-are pyramided: up to 3 adds of up to 0.32 SOL when real reserves have grown
-at least 1.55x since the last buy, price is at least +18% over first entry,
+are pyramided: up to 3 adds of up to 0.40 SOL when real reserves have grown
+at least 1.4x since the last buy, price is at least +18% over first entry,
 and buy flow still dominates — the per-order cap makes repeated adds the
 only way a winning mint becomes a meaningful position.
 
@@ -40,7 +40,7 @@ only way a winning mint becomes a meaningful position.
 
 - Stop loss at -9% from entry; the return distribution is right-tailed, so
   losers are cut fast and winners are given room.
-- Trailing stop: after a +30% peak, exit on a 42% give-back from the peak.
+- Trailing stop: after a +30% peak, exit on a 48% give-back from the peak.
 - Time stop: exit after 140 slots if still below +5%; hard cap 1100 slots.
 - Flow reversal: exit if window sell SOL exceeds buy SOL while the position
   is not meaningfully green.

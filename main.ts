@@ -18,7 +18,7 @@ const P = {
   win: 50, // flow window, in slots
   realLo: 21, // minimum real SOL reserves for a core entry
   realHi: 70,
-  dipLo: 0.12, // pullback from peak required ...
+  dipLo: 0.11, // pullback from peak required ...
   dipHi: 0.42, // ... but not a collapse
   ageHi: 2000, // slots since create
   multHi: 7, // price multiple vs launch price cap
@@ -29,7 +29,7 @@ const P = {
   capFrac: 0.009, // stay under the 100bps-of-real-reserve order cap
   sl: 0.09, // stop loss vs entry price
   trailArm: 0.3, // trailing stop arms after +25% peak
-  trail: 0.42, // exit on 35% give-back from peak
+  trail: 0.48, // exit on 48% give-back from peak (winners need room)
   timeStop: 140, // slots; exit if still below timeRet
   timeRet: 0.05,
   maxHold: 1100, // hard holding cap in slots
@@ -39,8 +39,8 @@ const P = {
   buySlippageBps: 1500,
   sellSlippageBps: 3000,
   maxAdds: 3, // pyramid into winners as real reserves grow
-  addSize: 0.32,
-  addRealMult: 1.55, // real reserves must grow this much since last buy
+  addSize: 0.4,
+  addRealMult: 1.4, // real reserves must grow this much since last buy
   addRet: 0.18, // and price must be at least this far above first entry
   addGap: 25, // minimum slots between buys of the same mint
 };
